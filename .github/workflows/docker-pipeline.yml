@@ -1,0 +1,23 @@
+name: Docker CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  docker-validation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Validate Dockerfile
+        run: test -f Dockerfile
+
+      - name: Build Docker Image
+        run: docker build -t docker-cicd-demo .
+
+      - name: Deployment Simulation
+        run: echo "Docker image build completed successfully"
